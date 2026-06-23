@@ -1,0 +1,233 @@
+{
+  "sources": [
+    "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "https://confluence.ecmwf.int/display/DAC/ECMWF+open+data%3A+real-time+forecasts+from+IFS+and+AIFS",
+    "https://github.com/ecmwf/ecmwf-opendata"
+  ],
+  "products": [
+    {
+      "id": "ifs",
+      "name": "IFS deterministic atmospheric forecast",
+      "model": "ifs",
+      "resolution": "0p25",
+      "stream": "oper",
+      "default_type": "fc",
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["2t", "2d", "10u", "10v", "tp", "msl", "tcc", "tcwv", "mucape"],
+      "notes": "Best general-purpose ECMWF product for deterministic Hong Kong weather guidance."
+    },
+    {
+      "id": "ifs-wave",
+      "name": "IFS deterministic wave forecast",
+      "model": "ifs",
+      "resolution": "0p25",
+      "stream": "wave",
+      "default_type": "fc",
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["swh", "mwd", "mwp", "pp1d", "mp2"],
+      "notes": "Use for Hong Kong coastal and South China Sea wave conditions."
+    },
+    {
+      "id": "ens",
+      "name": "IFS ensemble atmospheric forecast",
+      "model": "ifs",
+      "resolution": "0p25",
+      "stream": "enfo",
+      "default_type": "pf",
+      "alternate_types": ["cf"],
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["2t", "10u", "10v", "tp", "msl", "tcc"],
+      "notes": "Use `pf` for perturbed members and `cf` for ensemble control."
+    },
+    {
+      "id": "ens-prob",
+      "name": "IFS ensemble probability products",
+      "model": "ifs",
+      "resolution": "0p25",
+      "stream": "enfo",
+      "default_type": "ep",
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["tpg1", "tpg5", "tpg10", "fg10g25", "fg10g35", "t2gt25", "t2lt273"],
+      "notes": "Use for probability of precipitation, wind gust, temperature and other threshold events."
+    },
+    {
+      "id": "ens-wave",
+      "name": "IFS ensemble wave forecast",
+      "model": "ifs",
+      "resolution": "0p25",
+      "stream": "waef",
+      "default_type": "pf",
+      "alternate_types": ["cf", "ep"],
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["swh", "mwd", "mwp", "pp1d"],
+      "notes": "Use for probabilistic marine conditions near Hong Kong."
+    },
+    {
+      "id": "tc-track-hres",
+      "name": "IFS deterministic tropical cyclone tracks",
+      "model": "ifs",
+      "resolution": "0p25",
+      "stream": "oper",
+      "default_type": "tf",
+      "format": "bufr",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": [],
+      "notes": "BUFR tropical cyclone track files. Use 00/12 UTC for longer lead times; 06/18 UTC runs are shorter."
+    },
+    {
+      "id": "tc-track-ens",
+      "name": "IFS ensemble tropical cyclone tracks",
+      "model": "ifs",
+      "resolution": "0p25",
+      "stream": "enfo",
+      "default_type": "tf",
+      "format": "bufr",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": [],
+      "notes": "BUFR ensemble tropical cyclone tracks for probabilistic TC guidance."
+    },
+    {
+      "id": "aifs-single",
+      "name": "AIFS deterministic ML forecast",
+      "model": "aifs-single",
+      "resolution": "0p25",
+      "stream": "oper",
+      "default_type": "fc",
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["2t", "10u", "10v", "tp", "msl", "tcc", "tcwv"],
+      "notes": "Use as ML-model guidance alongside IFS. Atmosphere uses `oper`; wave uses `wave`."
+    },
+    {
+      "id": "aifs-wave",
+      "name": "AIFS deterministic ML wave forecast",
+      "model": "aifs-single",
+      "resolution": "0p25",
+      "stream": "wave",
+      "default_type": "fc",
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["swh", "mwd", "mwp", "pp1d", "mp2"],
+      "notes": "Use AIFS wave guidance alongside IFS wave products for Hong Kong waters."
+    },
+    {
+      "id": "aifs-ens",
+      "name": "AIFS ensemble ML forecast",
+      "model": "aifs-ens",
+      "resolution": "0p25",
+      "stream": "enfo",
+      "default_type": "pf",
+      "alternate_types": ["cf"],
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["2t", "10u", "10v", "tp", "msl", "tcc"],
+      "notes": "Use `pf` for perturbed ML ensemble members and `cf` for control."
+    },
+    {
+      "id": "aifs-ens-wave",
+      "name": "AIFS ensemble ML wave forecast",
+      "model": "aifs-ens",
+      "resolution": "0p25",
+      "stream": "waef",
+      "default_type": "pf",
+      "alternate_types": ["cf"],
+      "format": "grib2",
+      "cycles_utc": ["00", "06", "12", "18"],
+      "default_params": ["swh", "mwd", "mwp", "pp1d"],
+      "notes": "Use AIFS ensemble wave guidance for probabilistic Hong Kong and South China Sea marine conditions."
+    }
+  ],
+  "bundles": [
+    {
+      "id": "hk-basic",
+      "category": "core",
+      "title": "Hong Kong basic weather",
+      "params": ["2t", "2d", "10u", "10v", "tp", "msl", "tcc"],
+      "levtypes": ["sfc"],
+      "use": "Temperature, humidity proxy, wind, precipitation, pressure and cloud cover fields for Hong Kong data extraction."
+    },
+    {
+      "id": "rain-convection",
+      "category": "rain",
+      "title": "Rain and convection",
+      "params": ["tp", "cp", "tprate", "ptype", "mucape", "tcwv", "tcw", "tcc", "lcc", "mcc", "hcc"],
+      "levtypes": ["sfc"],
+      "use": "Rain amount, convective rain, precipitation type, instability, precipitable water and cloud layers."
+    },
+    {
+      "id": "wind-hazard",
+      "category": "wind",
+      "title": "Surface and low-level wind hazard",
+      "params": ["10u", "10v", "100u", "100v", "10fg", "msl", "sp"],
+      "levtypes": ["sfc"],
+      "use": "Wind direction/speed, gust risk, pressure gradient and boundary-layer wind guidance."
+    },
+    {
+      "id": "upper-air",
+      "category": "upper-air",
+      "title": "Pressure-level diagnostics",
+      "params": ["z", "gh", "t", "u", "v", "w", "q", "r"],
+      "levtypes": ["pl"],
+      "levels_hpa": ["1000", "925", "850", "700", "600", "500", "400", "300", "250", "200", "150", "100", "50", "10"],
+      "use": "Synoptic analysis, steering flow, troughs, moisture, vertical motion and wind shear near Hong Kong."
+    },
+    {
+      "id": "marine-wave",
+      "category": "marine",
+      "title": "Marine and wave guidance",
+      "params": ["swh", "mwd", "mwp", "pp1d", "mp2", "10u", "10v", "msl"],
+      "levtypes": ["sfc"],
+      "use": "Significant wave height, wave direction/period, ocean wind and pressure for Hong Kong waters."
+    },
+    {
+      "id": "heat-humidity",
+      "category": "heat",
+      "title": "Heat and humidity",
+      "params": ["2t", "2d", "ssrd", "strd", "tcc", "10u", "10v", "tcwv"],
+      "levtypes": ["sfc"],
+      "use": "Heat stress, humid air, cloud/radiation and ventilation."
+    },
+    {
+      "id": "typhoon",
+      "category": "tropical-cyclone",
+      "title": "Tropical cyclone environment and tracks",
+      "params": ["msl", "10u", "10v", "100u", "100v", "tp", "tcwv", "u", "v", "z"],
+      "levtypes": ["sfc", "pl"],
+      "levels_hpa": ["850", "700", "500", "300", "250", "200"],
+      "use": "TC steering, rain shield, wind field and track guidance; use BUFR `tf` products for cyclone tracks."
+    },
+    {
+      "id": "ensemble-risk",
+      "category": "probability",
+      "title": "Ensemble risk products",
+      "params": ["tpg1", "tpg5", "tpg10", "fg10g25", "fg10g35", "fg10g50", "t2gt25", "t2gt30", "t2lt273", "swhg2", "swhg4"],
+      "levtypes": ["sfc"],
+      "use": "Probability thresholds for rain, gusts, temperature and waves."
+    },
+    {
+      "id": "soil-surface",
+      "category": "land-surface",
+      "title": "Soil and land-surface state",
+      "params": ["sot", "vsw", "stl1", "stl2", "stl3", "stl4", "swvl1", "swvl2", "swvl3", "swvl4"],
+      "levtypes": ["sol", "sfc"],
+      "levels_hpa": [],
+      "use": "Land-surface moisture and temperature state; mostly background context for Hong Kong land areas."
+    }
+  ],
+  "hong_kong": {
+    "points": {
+      "hko_headquarters": {"lat": 22.302, "lon": 114.174},
+      "hk_centroid": {"lat": 22.32, "lon": 114.17}
+    },
+    "boxes": {
+      "hk-core": {"north": 22.7, "west": 113.7, "south": 21.8, "east": 114.7},
+      "hk-wide": {"north": 23.2, "west": 113.0, "south": 21.3, "east": 115.4},
+      "south-china-coast": {"north": 24.5, "west": 111.0, "south": 20.0, "east": 117.5}
+    }
+  }
+}

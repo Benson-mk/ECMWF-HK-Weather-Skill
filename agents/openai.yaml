@@ -1,0 +1,4 @@
+interface:
+  display_name: "ECMWF HK Weather"
+  short_description: "Fetch ECMWF forecast data for Hong Kong."
+  default_prompt: "Use $ecmwf-hk-weather to find and fetch ECMWF open forecast model data for Hong Kong."
